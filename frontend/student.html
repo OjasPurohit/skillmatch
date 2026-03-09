@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SkillMatch — Student Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<nav id="top-nav">
+  <div class="logo" onclick="window.location='index.html'">Skill<b>Match</b></div>
+  <div class="nav-links" id="desktop-nav">
+    <a class="nav-pill" href="index.html">Home</a>
+    <a class="nav-pill active" href="student.html">Student</a>
+    <a class="nav-pill" href="company.html">Companies</a>
+    <a class="nav-pill" href="admin.html">Admin</a>
+    <a class="nav-cta" href="student.html">Get Started →</a>
+  </div>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div id="mobile-menu">
+  <a class="mobile-nav-item" href="index.html">🏠 Home</a>
+  <a class="mobile-nav-item active" href="student.html">🎓 Student Dashboard</a>
+  <a class="mobile-nav-item" href="company.html">🏢 Company Portal</a>
+  <a class="mobile-nav-item" href="admin.html">⚙️ Admin Panel</a>
+  <a class="mobile-nav-item cta-mobile" href="student.html">Get Started →</a>
+</div>
+
+<div class="page-body">
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="dash-header fade-in">
+      <div>
+        <div class="sub-label">Welcome back</div>
+        <div class="dash-greeting">Alex <em>Johnson</em> 👋</div>
+      </div>
+      <button class="btn btn-green" onclick="simulateUpload()">📄 Upload Resume</button>
+    </div>
+
+    <!-- STAT BOXES -->
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="stat-box fade-in"><div class="n">23</div><div class="l">Matches</div></div>
+      <div class="stat-box fade-in-2"><div class="n" style="color:var(--purple)">8</div><div class="l">Applied</div></div>
+      <div class="stat-box fade-in-3"><div class="n" style="color:var(--red)">3</div><div class="l">Interviews</div></div>
+      <div class="stat-box fade-in-4"><div class="n">12</div><div class="l">Skills Found</div></div>
+    </div>
+
+    <div class="dash-layout">
+
+      <!-- LEFT PANEL -->
+      <div>
+        <!-- Resume Upload -->
+        <div class="card" style="padding:1.4rem;margin-bottom:1.2rem">
+          <div class="panel-head">
+            <span class="panel-title">Resume</span>
+          </div>
+          <div class="upload-zone" onclick="simulateUpload()">
+            <div class="upload-icon">📎</div>
+            <div class="upload-text">
+              <strong>Click to upload</strong> or drag &amp; drop<br/>
+              <span style="font-size:0.72rem;color:var(--muted)">PDF · max 5MB</span>
+            </div>
+          </div>
+          <div id="upload-msg" style="display:none;font-size:0.8rem;color:var(--accent);text-align:center;padding:0.4rem 0"></div>
+        </div>
+
+        <!-- Profile Strength -->
+        <div class="card" style="padding:1.4rem;margin-bottom:1.2rem">
+          <div class="panel-head">
+            <span class="panel-title">Profile Strength</span>
+            <span style="font-size:0.8rem;color:var(--accent);font-weight:600">75%</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width:75%"></div>
+            </div>
+          </div>
+          <div style="font-size:0.75rem;color:var(--muted2)">Add 2 more skills to boost matches by ~40%</div>
+        </div>
+
+        <!-- Extracted Skills -->
+        <div class="card" style="padding:1.4rem">
+          <div class="panel-head">
+            <span class="panel-title">Extracted Skills</span>
+            <span style="font-size:0.75rem;color:var(--accent);cursor:pointer">+ Add</span>
+          </div>
+          <div class="skills-cloud">
+            <span class="chip chip-green">Python</span>
+            <span class="chip chip-green">pandas</span>
+            <span class="chip chip-green">numpy</span>
+            <span class="chip chip-green">Flask</span>
+            <span class="chip chip-green">SQL</span>
+            <span class="chip chip-purple">Machine Learning</span>
+            <span class="chip chip-purple">NLP</span>
+            <span class="chip chip-purple">spaCy</span>
+            <span class="chip chip-green">scikit-learn</span>
+            <span class="chip chip-green">Git</span>
+            <span class="chip chip-green">REST APIs</span>
+            <span class="chip chip-green">PostgreSQL</span>
+          </div>
+          <div style="font-size:0.72rem;color:var(--muted)">12 skills detected via spaCy NER</div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div>
+        <!-- Top Matches -->
+        <div class="card" style="padding:1.4rem">
+          <div class="panel-head">
+            <span class="panel-title">
+              Top Matches
+              <span style="display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-left:4px;vertical-align:middle;animation:pulse 2s infinite"></span>
+            </span>
+            <span style="font-size:0.78rem;color:var(--muted2)">Ranked by cosine similarity</span>
+          </div>
+          <div id="matches-list">
+            <div class="match-item">
+              <div class="mi-logo" style="background:var(--accent-dim)">🏔️</div>
+              <div class="mi-body">
+                <div class="mi-title">Data Engineering Intern</div>
+                <div class="mi-sub">Stripe · Remote · $2,500/mo</div>
+                <div class="mi-bar"><div class="mi-fill" style="width:94%"></div></div>
+              </div>
+              <div class="mi-score">94%</div>
+            </div>
+            <div class="match-item">
+              <div class="mi-logo" style="background:var(--purple-dim)">🔮</div>
+              <div class="mi-body">
+                <div class="mi-title">Backend Python Intern</div>
+                <div class="mi-sub">Notion · San Francisco · 6mo</div>
+                <div class="mi-bar"><div class="mi-fill" style="width:87%"></div></div>
+              </div>
+              <div class="mi-score" style="color:var(--purple)">87%</div>
+            </div>
+            <div class="match-item">
+              <div class="mi-logo" style="background:var(--red-dim)">⚡</div>
+              <div class="mi-body">
+                <div class="mi-title">ML Research Intern</div>
+                <div class="mi-sub">Hugging Face · Remote · 4mo</div>
+                <div class="mi-bar"><div class="mi-fill" style="width:82%;background:linear-gradient(90deg,var(--red),#ff9a9a)"></div></div>
+              </div>
+              <div class="mi-score" style="color:var(--red)">82%</div>
+            </div>
+            <div class="match-item">
+              <div class="mi-logo" style="background:rgba(100,180,255,0.1)">🌊</div>
+              <div class="mi-body">
+                <div class="mi-title">Data Science Intern</div>
+                <div class="mi-sub">Airbnb · New York · 3mo</div>
+                <div class="mi-bar"><div class="mi-fill" style="width:78%;background:linear-gradient(90deg,#64b4ff,#a0d0ff)"></div></div>
+              </div>
+              <div class="mi-score" style="color:#64b4ff">78%</div>
+            </div>
+            <div class="match-item">
+              <div class="mi-logo" style="background:var(--amber-dim)">🛸</div>
+              <div class="mi-body">
+                <div class="mi-title">Full Stack Intern</div>
+                <div class="mi-sub">Linear · Remote · 6mo</div>
+                <div class="mi-bar"><div class="mi-fill" style="width:71%;background:linear-gradient(90deg,var(--amber),#ffd580)"></div></div>
+              </div>
+              <div class="mi-score" style="color:var(--amber)">71%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill Gaps -->
+        <div class="card" style="padding:1.4rem;margin-top:1.2rem">
+          <div class="panel-head"><span class="panel-title">Skill Gaps</span></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem 0;border-bottom:1px solid var(--border)">
+              <div><div style="font-size:0.88rem;font-weight:500">Docker</div><div style="font-size:0.72rem;color:var(--muted2)">Needed by 14 internships</div></div>
+              <span class="chip chip-red">Missing</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem 0;border-bottom:1px solid var(--border)">
+              <div><div style="font-size:0.88rem;font-weight:500">Kubernetes</div><div style="font-size:0.72rem;color:var(--muted2)">Needed by 9 internships</div></div>
+              <span class="chip chip-red">Missing</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem 0">
+              <div><div style="font-size:0.88rem;font-weight:500">PyTorch</div><div style="font-size:0.72rem;color:var(--muted2)">Needed by 7 internships</div></div>
+              <span class="chip chip-amber">Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dash-layout -->
+    <div style="height:3rem"></div>
+  </div><!-- /container -->
+</div><!-- /page-body -->
+
+<script src="js/main.js"></script>
+<script>
+  function simulateUpload() {
+    const el = document.getElementById('upload-msg');
+    el.style.display = 'block';
+    el.textContent = '⏳ PyPDF2 reading PDF... NLTK cleaning... spaCy extracting skills...';
+    el.style.color = 'var(--amber)';
+    setTimeout(() => {
+      el.textContent = '✅ resume_alex.pdf parsed · 12 skills extracted via spaCy NER';
+      el.style.color = 'var(--accent)';
+    }, 1800);
+  }
+
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.mi-fill, .progress-fill').forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0';
+      setTimeout(() => { el.style.width = w; }, 300);
+    });
+  });
+</script>
+</body>
+</html>

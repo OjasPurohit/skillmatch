@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SkillMatch — Company Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+
+<nav id="top-nav">
+  <div class="logo" onclick="window.location='index.html'">Skill<b>Match</b></div>
+  <div class="nav-links" id="desktop-nav">
+    <a class="nav-pill" href="index.html">Home</a>
+    <a class="nav-pill" href="student.html">Student</a>
+    <a class="nav-pill active" href="company.html">Companies</a>
+    <a class="nav-pill" href="admin.html">Admin</a>
+    <a class="nav-cta" href="student.html">Get Started →</a>
+  </div>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div id="mobile-menu">
+  <a class="mobile-nav-item" href="index.html">🏠 Home</a>
+  <a class="mobile-nav-item" href="student.html">🎓 Student Dashboard</a>
+  <a class="mobile-nav-item active" href="company.html">🏢 Company Portal</a>
+  <a class="mobile-nav-item" href="admin.html">⚙️ Admin Panel</a>
+  <a class="mobile-nav-item cta-mobile" href="student.html">Get Started →</a>
+</div>
+
+<div class="page-body">
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="dash-header fade-in">
+      <div>
+        <div class="sub-label">Company Portal</div>
+        <div class="dash-greeting">Stripe <em>Inc.</em> 🏢</div>
+      </div>
+      <div style="display:flex;gap:0.8rem;flex-wrap:wrap">
+        <div class="stat-box" style="padding:0.7rem 1.2rem;min-width:90px">
+          <div class="n" style="font-size:1.5rem">148</div><div class="l">Applicants</div>
+        </div>
+        <div class="stat-box" style="padding:0.7rem 1.2rem;min-width:90px">
+          <div class="n" style="font-size:1.5rem;color:var(--purple)">4</div><div class="l">Active Posts</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+
+      <!-- POST FORM -->
+      <div class="card" style="padding:1.4rem">
+        <div class="panel-head"><span class="panel-title">Post New Internship</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.9rem">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Role Title</label>
+              <input class="form-control" placeholder="e.g. Backend Python Intern"/>
+            </div>
+            <div class="form-group">
+              <label>Duration</label>
+              <select class="form-control">
+                <option>3 months</option>
+                <option>4 months</option>
+                <option>6 months</option>
+                <option>12 months</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Location</label>
+              <input class="form-control" placeholder="Remote / City, Country"/>
+            </div>
+            <div class="form-group">
+              <label>Stipend</label>
+              <input class="form-control" placeholder="e.g. $2,500/mo"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Required Skills <span style="color:var(--muted);font-weight:400">(comma separated)</span></label>
+            <input class="form-control" placeholder="Python, pandas, PostgreSQL, REST APIs, Docker"/>
+          </div>
+          <div class="form-group">
+            <label>Job Description</label>
+            <textarea class="form-control" placeholder="Describe the role, responsibilities, and ideal candidate..."></textarea>
+          </div>
+          <button class="btn btn-green" style="width:100%;justify-content:center" onclick="simulatePost()">
+            Post &amp; Find Candidates →
+          </button>
+          <div id="post-msg" style="display:none;text-align:center;font-size:0.82rem;color:var(--accent)"></div>
+        </div>
+      </div>
+
+      <!-- ACTIVE LISTINGS -->
+      <div>
+        <div class="panel-head" style="margin-bottom:1rem">
+          <span style="font-family:var(--font-display);font-weight:700;font-size:1rem">Active Listings</span>
+        </div>
+        <div class="listings-grid">
+
+          <div class="listing-card">
+            <div class="lc-top">
+              <div class="lc-title">Data Engineering Intern</div>
+              <span class="chip chip-green">Active</span>
+            </div>
+            <div class="lc-meta">Remote · 3 months · $2,500/mo</div>
+            <div class="lc-chips">
+              <span class="chip chip-green">Python</span>
+              <span class="chip chip-green">pandas</span>
+              <span class="chip chip-green">SQL</span>
+              <span class="chip chip-purple">Spark</span>
+            </div>
+            <div class="lc-footer">
+              <span><strong>47</strong> applicants</span>
+              <span>Top match: <strong style="color:var(--accent)">96%</strong></span>
+            </div>
+          </div>
+
+          <div class="listing-card">
+            <div class="lc-top">
+              <div class="lc-title">ML Infrastructure Intern</div>
+              <span class="chip chip-green">Active</span>
+            </div>
+            <div class="lc-meta">San Francisco · 6 months · $3,000/mo</div>
+            <div class="lc-chips">
+              <span class="chip chip-green">Python</span>
+              <span class="chip chip-purple">PyTorch</span>
+              <span class="chip chip-muted">Docker</span>
+              <span class="chip chip-purple">MLOps</span>
+            </div>
+            <div class="lc-footer">
+              <span><strong>31</strong> applicants</span>
+              <span>Top match: <strong style="color:var(--purple)">91%</strong></span>
+            </div>
+          </div>
+
+          <div class="listing-card">
+            <div class="lc-top">
+              <div class="lc-title">Backend API Intern</div>
+              <span class="chip chip-red">Closing</span>
+            </div>
+            <div class="lc-meta">Remote · 4 months · $2,000/mo</div>
+            <div class="lc-chips">
+              <span class="chip chip-green">Flask</span>
+              <span class="chip chip-green">PostgreSQL</span>
+              <span class="chip chip-green">REST APIs</span>
+            </div>
+            <div class="lc-footer">
+              <span><strong>70</strong> applicants</span>
+              <span>Top match: <strong style="color:var(--red)">79%</strong></span>
+            </div>
+          </div>
+
+          <div class="add-listing-card" onclick="document.querySelector('.form-control').focus()">
+            <span style="font-size:1.8rem">+</span>
+            <span style="font-size:0.85rem;font-weight:500">New Listing</span>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /dash-layout -->
+    <div style="height:3rem"></div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  function simulatePost() {
+    const el = document.getElementById('post-msg');
+    el.style.display = 'block';
+    el.textContent = '⏳ Running TF-IDF + cosine similarity across student database...';
+    el.style.color = 'var(--amber)';
+    setTimeout(() => {
+      el.textContent = '✅ Posted! pandas ranked 31 matching students — top match: 97%';
+      el.style.color = 'var(--accent)';
+    }, 2000);
+  }
+</script>
+</body>
+</html>
